@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IMEX DPCP – Digital Product Compliance Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14261D;--muted:#55695D;--line:#E6EDE8;--green:#1F7A4F;--deep:#0F3D2B;--lime:#B7D94C;
+--mint:#DFF3E6;--sky:#DCEEFB;--butter:#FFF1C9;--lav:#E7E3FA;--peach:#FFE5D4;--rose:#FADFE6;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:#fff;color:var(--ink);font:400 16.5px/1.7 Poppins,system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:600;line-height:1.2;margin:0;letter-spacing:-.015em}p{margin:0}a{color:inherit}
+svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;text-decoration:none}
+.brand small{font-size:12px;font-weight:500;color:var(--green);background:var(--mint);padding:2px 10px;border-radius:99px}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--green)}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;font:500 15px Poppins,sans-serif;text-decoration:none;background:var(--green);color:#fff;border:1px solid var(--green)}
+.btn:hover{filter:brightness(1.1)}.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.hero{padding:64px 0 32px;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+.pill{display:inline-block;background:var(--mint);color:var(--green);font-weight:500;font-size:14px;padding:6px 16px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero p.lead{margin:22px 0 30px;font-size:18px;color:var(--muted);max-width:30em}
+.leaves{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.pass{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 44px rgba(15,61,43,.12);overflow:hidden}
+.pass-top{background:var(--deep);color:#ECF6EF;padding:16px 20px;display:flex;justify-content:space-between;font-size:14px}
+.pass-top i{font-style:normal;color:var(--lime);font-size:13px}.pass-body{padding:20px;background:var(--mint)}
+.prod{display:flex;align-items:center;gap:14px;margin-bottom:6px}.prod svg{width:64px;height:64px;flex:none}
+.prod p{font-weight:500}.prod small{color:var(--muted);display:block;line-height:1.4}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(31,122,79,.18);font-size:14.5px}
+.row span{color:var(--muted)}.row b{font-weight:500}.row b::after{content:" ✓";color:var(--green)}
+.ready{margin-top:18px;font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:#fff;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3FA66B,var(--lime))}
+.qr{display:flex;align-items:center;gap:16px;margin-top:20px}
+.qr svg{width:80px;height:80px;flex:none;color:var(--ink);background:#fff;padding:6px;border-radius:10px}.qr p{font-size:14px;color:var(--muted);line-height:1.5}
+.note{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+section{padding:84px 0}
+.head{max-width:640px;margin-bottom:44px}.head h2{font-size:clamp(27px,3.5vw,38px)}.head p{margin-top:14px;color:var(--muted)}
+.flow{width:100%;height:auto;display:block;margin:0 auto 56px}.flow .nd{transform-box:fill-box;transform-origin:center}.flow text{font:500 16px Poppins,sans-serif;fill:#14261D;text-anchor:middle}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.scene{border-radius:22px;padding:20px 20px 24px}
+.scene svg.art{width:100%;height:auto;display:block;margin-bottom:14px;background:rgba(255,255,255,.65);border-radius:16px}
+.scene .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;font-weight:600;font-size:14px;margin-bottom:10px}
+.scene h3{font-size:20px;margin-bottom:6px}.scene p{font-size:15px;color:#41564A}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cap{padding:28px;border-radius:20px}
+.ic{width:56px;height:56px;border-radius:16px;background:#fff;color:var(--green);display:grid;place-items:center;margin-bottom:18px}
+.cap h3{font-size:18px;margin-bottom:8px}.cap p{color:#41564A;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.who>div{padding:36px 28px 32px;border-radius:26px;text-align:center}
+.big{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 12px 26px rgba(15,61,43,.14);position:relative}
+.big::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed currentColor;opacity:.35}
+.big svg.i{width:56px;height:56px;stroke-width:1.5}
+.who h3{font-size:21px;margin-bottom:10px}.who p{color:#41564A;font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.phone-wrap{background:var(--lav);border-radius:28px;padding:36px 20px}
+.phone{max-width:290px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:30px;padding:22px;box-shadow:0 16px 36px rgba(15,61,43,.14)}
+.phone .t{display:flex;align-items:center;gap:12px}.phone svg.tee{width:52px;height:52px;flex:none}
+.phone h4{font-size:17px}.phone small{color:var(--muted)}
+.phone ul{list-style:none;margin:16px 0 0;padding:0}.phone li{padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}.phone li span{color:var(--muted)}
+.checks{list-style:none;margin:22px 0 0;padding:0}.checks li{padding:10px 0 10px 36px;position:relative;color:var(--muted)}
+.checks li::before{content:"";position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--mint)}
+.checks li::after{content:"";position:absolute;left:7px;top:20px;width:9px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.contact{padding:0 0 84px}
+.contact .box{background:var(--mint);border-radius:30px;text-align:center;padding:64px 24px;position:relative;overflow:hidden}
+.contact .box>*{position:relative;z-index:1}
+.contact h2{font-size:clamp(27px,3.5vw,38px);max-width:16em;margin:0 auto}
+.contact p{margin:16px auto 30px;max-width:34em;color:var(--muted)}
+footer{padding:28px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.s{--c:#2B7FB3}.s .c{stroke:var(--c)}
+.bg-sky{background:var(--sky)}.bg-butter{background:var(--butter)}.bg-mint{background:var(--mint)}.bg-lav{background:var(--lav)}.bg-peach{background:var(--peach)}.bg-rose{background:var(--rose)}
+.t-sky{color:#2B7FB3}.t-peach{color:#D9682B}.t-lav{color:#6A5ACD}
+.sk{stroke:#2B7FB3}.bt{stroke:#B58A00}.mt{stroke:#1F7A4F}.lv{stroke:#6A5ACD}
+svg.art *{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.row{opacity:0;animation:in .5s forwards}.row:nth-of-type(1){animation-delay:.4s}.row:nth-of-type(2){animation-delay:1.2s}.row:nth-of-type(3){animation-delay:2s}.row:nth-of-type(4){animation-delay:2.8s}
+.bar i{width:0;animation:fill 3.4s .4s ease-out forwards}.qr{opacity:0;animation:in .6s 3.8s forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes fill{to{width:100%}}
+.big{animation:bob 4s ease-in-out infinite}.who>div:nth-child(2) .big{animation-delay:.6s}.who>div:nth-child(3) .big{animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.flow .nd{animation:act 9s infinite}.flow .nd:nth-of-type(3){animation-delay:2.55s}.flow .nd:nth-of-type(4){animation-delay:5.1s}.flow .nd:nth-of-type(5){animation-delay:7.65s}
+@keyframes act{0%{transform:scale(1)}3%,9%{transform:scale(1.2)}16%,100%{transform:scale(1)}}
+.env{animation:env 5s infinite}@keyframes env{0%{transform:translate(0,0);opacity:0}12%{opacity:1}60%{transform:translate(58px,0);opacity:1}72%,100%{transform:translate(58px,0);opacity:0}}
+.f1{animation:grow 5s infinite}.f2{animation:grow 5s .3s infinite}.f3{animation:grow 5s .6s infinite}
+@keyframes grow{0%,55%{transform:scaleX(0)}75%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.f1,.f2,.f3{transform-origin:left center!important}
+.scan{animation:scan 4s infinite}@keyframes scan{0%{transform:translateY(0)}60%,100%{transform:translateY(100px)}}
+.stamp{animation:stamp 4s infinite}@keyframes stamp{0%,50%{transform:scale(0);opacity:0}62%{transform:scale(1.25);opacity:1}72%,92%{transform:scale(1);opacity:1}100%{opacity:0}}
+.tk{stroke-dasharray:26;animation:tk 5s infinite}.tk2{animation-delay:.8s}.tk3{animation-delay:1.6s}
+@keyframes tk{0%,8%{stroke-dashoffset:26}22%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:26}}
+.pg{animation:pg 5s infinite}@keyframes pg{0%{transform:scaleX(0)}55%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.pg{transform-origin:left center!important}
+.qrb{animation:pop 5s infinite}@keyframes pop{0%,10%{transform:scale(.4);opacity:0}25%,92%{transform:scale(1);opacity:1}100%{opacity:0}}
+.sweep{animation:sw 5s infinite}@keyframes sw{0%,30%{transform:translateY(0);opacity:0}35%{opacity:1}65%{transform:translateY(46px);opacity:1}70%,100%{transform:translateY(46px);opacity:0}}
+.tag{animation:tag 3s ease-in-out infinite;transform-origin:50% 0!important}@keyframes tag{50%{transform:rotate(7deg)}}
+.live{animation:pop2 5s infinite}@keyframes pop2{0%,70%{transform:scale(0)}80%{transform:scale(1.2)}90%,95%{transform:scale(1)}100%{transform:scale(0)}}
+}
+@media (max-width:980px){.scenes{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hero .wrap,.split{grid-template-columns:1fr}.grid,.who{grid-template-columns:1fr 1fr}nav ul{display:none}section{padding:60px 0}}
+@media (max-width:600px){.scenes,.grid,.who{grid-template-columns:1fr}.flow text{display:none}}
+@media (max-width:480px){.brand{font-size:20px}.brand small{font-size:10px;line-height:1.25;max-width:120px;padding:3px 10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM14 3v6h6M9 15l2 2 4-4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+<symbol id="qrc" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2"/></symbol>
+<symbol id="log" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/></symbol>
+<symbol id="fact" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h6v15zM7 17h2M12 17h2M17 17h2"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></symbol>
+<symbol id="tee" viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#fff" stroke="#1F7A4F" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 40c4 3 8-3 12 0M26 46c4 3 8-3 12 0" fill="none" stroke="#3FA66B" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header><div class="wrap"><nav aria-label="Main">
+<a class="brand" href="#top" aria-label="IMEX home">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1F7A4F"/><path d="M17 27V15M17 15c0-5 4-8 9-8 0 5-4 8-9 8zM17 20c0-4-3-6-7-6 0 4 3 6 7 6z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>IMEX <small>Digital Product Compliance Platform</small></a>
+<ul><li><a href="#how">How it works</a></li><li><a href="#platform">Platform</a></li><li><a href="#who">Who it’s for</a></li><li><a href="#passport">The passport</a></li></ul>
+</nav></div></header>
+
+<main id="top">
+<div class="hero"><svg class="leaves" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill-opacity=".7"><path d="M1040 40c120 20 160 120 120 220-110-10-170-100-120-220z" fill="#DFF3E6"/><path d="M900 400c90-30 170 20 190 100-80 40-170 10-190-100z" fill="#E7E3FA"/><path d="M40 430c70-60 160-50 210 20-60 70-160 70-210-20z" fill="#FFF1C9"/></g></svg>
+<div class="wrap">
+<div>
+<h1>Textile compliance, from supplier to QR code</h1>
+<p class="lead">DPCP (Digital Product Compliance Platform) is a single workspace for textile exporters and importers preparing for the EU’s Digital Product Passport rules. Collect product and material data, gather certificates and test reports from your suppliers through secure links, check everything against the right compliance framework, and publish a passport with a QR code that consumers, customs officers and regulators can scan.</p></div>
+<div><div class="pass" role="img" aria-label="Animated example of a digital product passport being completed">
+<div class="pass-top"><b>Digital Product Passport</b><i>Sample</i></div>
+<div class="pass-body">
+<div class="prod"><svg><use href="#tee"/></svg><p>Cotton crew tee<small>Sample product</small></p></div>
+<div class="row"><span>Fibre</span><b>100% cotton</b></div>
+<div class="row"><span>Made in</span><b>Tiruppur, India</b></div>
+<div class="row"><span>Certificate</span><b>Approved</b></div>
+<div class="row"><span>Care and repair</span><b>Complete</b></div>
+<div class="ready">Compliance readiness<div class="bar"><i></i></div></div>
+<div class="qr"><svg viewBox="0 0 21 21" id="qr" fill="currentColor" aria-hidden="true"></svg><p>Ready to publish. Scan to open the public passport.</p></div>
+</div></div><p class="note">Illustrative example, not real product data.</p></div>
+</div></div>
+
+<section id="how" style="padding-top:24px"><div class="wrap">
+<svg class="flow" viewBox="0 0 960 165" role="img" aria-label="Animated flow: a dot travels through collect, verify, check and publish">
+<path d="M120 65H840" stroke="#CFE3D6" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+<g class="nd"><circle cx="120" cy="65" r="46" fill="#DCEEFB" stroke="#2B7FB3" stroke-width="2.5"/><use href="#fact" x="100" y="45" width="40" height="40" style="fill:none;stroke:#2B7FB3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></g>
+<g class="nd"><circle cx="360" cy="65" r="46" fill="#FFF1C9" stroke="#B58A00" stroke-width="2.5"/><use href="#file" x="340" y="45" width="40" height="40" style="fill:none;stroke:#B58A00;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></g>
+<g class="nd"><circle cx="600" cy="65" r="46" fill="#DFF3E6" stroke="#1F7A4F" stroke-width="2.5"/><use href="#shield" x="580" y="45" width="40" height="40" style="fill:none;stroke:#1F7A4F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></g>
+<g class="nd"><circle cx="840" cy="65" r="46" fill="#E7E3FA" stroke="#6A5ACD" stroke-width="2.5"/><use href="#qrc" x="820" y="45" width="40" height="40" style="fill:none;stroke:#6A5ACD;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></g>
+<text x="120" y="145">Collect</text><text x="360" y="145">Verify</text><text x="600" y="145">Check</text><text x="840" y="145">Publish</text>
+<circle cx="120" cy="65" r="8" fill="#B7D94C" stroke="#1F7A4F" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="M0 0H720" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear"/></circle>
+</svg>
+<div class="head"><h2>How DPCP works</h2><p>Four steps take a product from scattered documents to a published passport.</p></div>
+<div class="scenes">
+
+<div class="scene bg-sky"><svg class="art" viewBox="0 0 240 170" role="img" aria-label="A supplier sends product data to the dashboard">
+<path class="sk" d="M20 128V80l24 16V80l24 16V66h16v62z" fill="#fff" stroke-width="2.5" stroke-linejoin="round"/><path class="sk" d="M30 112h8M54 112h8" stroke-width="2.5" stroke-linecap="round"/>
+<path class="sk" d="M96 100h42" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
+<rect class="sk" x="150" y="52" width="72" height="68" rx="8" fill="#fff" stroke-width="2.5"/>
+<rect class="f1" x="160" y="68" width="50" height="7" rx="3.5" fill="#7DB8DC"/><rect class="f2" x="160" y="84" width="38" height="7" rx="3.5" fill="#7DB8DC"/><rect class="f3" x="160" y="100" width="44" height="7" rx="3.5" fill="#7DB8DC"/>
+<g class="env"><rect class="sk" x="86" y="88" width="26" height="18" rx="4" fill="#FFF1C9" stroke-width="2.5"/><path class="sk" d="M86 91l13 9 13-9" fill="none" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
+<span class="n">1</span><h3>Collect</h3><p>Add product details, or send suppliers a secure link to provide them. They don’t need an account.</p></div>
+
+<div class="scene bg-butter"><svg class="art" viewBox="0 0 240 170" role="img" aria-label="A document is scanned and stamped as approved">
+<rect class="bt" x="70" y="18" width="100" height="134" rx="10" fill="#fff" stroke-width="2.5"/>
+<rect x="86" y="38" width="68" height="8" rx="4" fill="#EBD58A"/><rect x="86" y="56" width="52" height="8" rx="4" fill="#EBD58A"/><rect x="86" y="74" width="60" height="8" rx="4" fill="#EBD58A"/>
+<rect class="scan" x="70" y="22" width="100" height="12" fill="#F0B400" opacity=".35"/>
+<g class="stamp"><circle class="bt" cx="130" cy="122" r="20" fill="#fff" stroke-width="3"/><path d="M120 122l7 7 14-15" fill="none" stroke="#1F7A4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<span class="n">2</span><h3>Verify</h3><p>Your team reviews every submission and approves the data and certificates before they’re used.</p></div>
+
+<div class="scene bg-mint"><svg class="art" viewBox="0 0 240 170" role="img" aria-label="A checklist is completed and readiness reaches full">
+<g fill="#fff" stroke-width="2.5"><rect class="mt" x="34" y="20" width="24" height="24" rx="7"/><rect class="mt" x="34" y="56" width="24" height="24" rx="7"/><rect class="mt" x="34" y="92" width="24" height="24" rx="7"/></g>
+<rect x="70" y="27" width="130" height="10" rx="5" fill="#B9E0C7"/><rect x="70" y="63" width="100" height="10" rx="5" fill="#B9E0C7"/><rect x="70" y="99" width="116" height="10" rx="5" fill="#B9E0C7"/>
+<g fill="none" stroke="#1F7A4F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="tk" d="M39 32l6 6 9-11"/><path class="tk tk2" d="M39 68l6 6 9-11"/><path class="tk tk3" d="M39 104l6 6 9-11"/></g>
+<rect x="34" y="136" width="172" height="12" rx="6" fill="#fff"/><rect class="pg" x="34" y="136" width="172" height="12" rx="6" fill="#3FA66B"/></svg>
+<span class="n">3</span><h3>Check</h3><p>DPCP assesses the product against the right compliance framework and shows what’s missing.</p></div>
+
+<div class="scene bg-lav"><svg class="art" viewBox="0 0 240 170" role="img" aria-label="A garment gets a QR tag that is scanned and published">
+<use href="#tee" x="14" y="34" width="110" height="110"/>
+<g class="tag"><path class="lv" d="M69 56l14 30" stroke-width="2" fill="none" stroke-dasharray="3 4"/></g>
+<g class="qrb"><rect class="lv" x="140" y="44" width="68" height="68" rx="10" fill="#fff" stroke-width="2.5"/>
+<g fill="#4B3FB0"><rect x="150" y="54" width="18" height="18" rx="3"/><rect x="180" y="54" width="18" height="18" rx="3"/><rect x="150" y="84" width="18" height="18" rx="3"/><rect x="180" y="84" width="8" height="8"/><rect x="190" y="94" width="8" height="8"/><rect x="174" y="76" width="6" height="6"/></g>
+<rect class="sweep" x="144" y="52" width="60" height="4" rx="2" fill="#6A5ACD" opacity=".8"/></g>
+<path class="lv" d="M110 88h26" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round" fill="none"/>
+<g class="live"><circle cx="198" cy="128" r="18" fill="#3FA66B"/><path d="M189 128l7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<span class="n">4</span><h3>Publish</h3><p>Generate the passport and QR code, register it with the EU DPP Registry and make it public.</p></div>
+
+</div></div></section>
+
+<section id="platform" style="padding-top:20px"><div class="wrap">
+<div class="head"><h2>Everything a passport needs, in one platform</h2><p>Each part is built around the data and evidence regulators expect.</p></div>
+<div class="grid">
+<div class="cap bg-mint"><div class="ic"><svg class="i"><use href="#box"/></svg></div><h3>Product information</h3><p>Materials, fibre composition, manufacturing sites, care, repair, recycling and sustainability data in one record.</p></div>
+<div class="cap bg-sky"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>Evidence library</h3><p>Store certificates, test reports and declarations, with versions, approval status and expiry alerts.</p></div>
+<div class="cap bg-butter"><div class="ic"><svg class="i"><use href="#link"/></svg></div><h3>Supplier links</h3><p>Ask mills, labs and certifiers for exactly the fields you need. Nothing enters the record until you approve it.</p></div>
+<div class="cap bg-lav"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h3>Compliance readiness</h3><p>See gaps as they appear and re-check automatically when data or evidence changes.</p></div>
+<div class="cap bg-peach"><div class="ic"><svg class="i"><use href="#qrc"/></svg></div><h3>Passports and QR codes</h3><p>Publish at the level you need: unit, batch, SKU, model or family. Update or withdraw with full version history.</p></div>
+<div class="cap bg-rose"><div class="ic"><svg class="i"><use href="#log"/></svg></div><h3>Audit trail</h3><p>Trace every passport back to the product data, evidence and decisions behind it.</p></div>
+</div></div></section>
+
+<section id="who" style="padding-top:20px"><div class="wrap">
+<div class="head"><h2>Built for both sides of the trade</h2><p>Indian exporters and EU importers share the same record, with the access each one needs.</p></div>
+<div class="who">
+<div class="bg-peach t-peach"><div class="big"><svg class="i"><use href="#fact"/></svg></div><h3 style="color:var(--ink)">Exporters and manufacturers</h3><p>Prepare compliant data once, collect it from your own suppliers and meet importer requests without chasing spreadsheets.</p></div>
+<div class="bg-sky t-sky"><div class="big"><svg class="i"><use href="#store"/></svg></div><h3 style="color:var(--ink)">Importers and brands</h3><p>Hold your supply chain to a clear standard, see readiness per product and publish passports with confidence.</p></div>
+<div class="bg-lav t-lav"><div class="big"><svg class="i"><use href="#lab"/></svg></div><h3 style="color:var(--ink)">Suppliers and labs</h3><p>Open a secure link, answer only what is asked and upload your evidence. No login, no clutter.</p></div>
+</div></div></section>
+
+<section id="passport" style="padding-top:20px"><div class="wrap split">
+<div><div class="head" style="margin-bottom:0"><h2>One scan, the right information</h2><p>Anyone can scan the QR code and open the passport without logging in. Consumers see what matters to them, and customs and regulators see what they require.</p></div>
+<ul class="checks"><li>Material composition and care instructions</li><li>Repair and disposal guidance</li><li>Sustainability and compliance information</li></ul></div>
+<div class="phone-wrap"><div class="phone" role="img" aria-label="Example of a public product passport on a phone"><div class="t"><svg class="tee"><use href="#tee"/></svg><div><h4>Cotton crew tee</h4><small>Sample public passport</small></div></div>
+<ul><li><span>Material</span>100% cotton</li><li><span>Care</span>Wash at 30°C</li><li><span>Repair</span>Guide available</li><li><span>Disposal</span>Textile recycling</li><li><span>Compliance</span>Verified</li></ul></div></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap"><div class="box">
+<h2>See how DPCP fits your supply chain</h2>
+<p>Tell us what you make or import, and we’ll show you how a passport would work for your products.</p>
+<a class="btn" href="mailto:hello@yourdomain.com?subject=IMEX%20DPCP%20enquiry">Contact us</a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 IMEX. All rights reserved.</span><span>DPCP · Digital Product Compliance Platform</span></div></footer>
+<script>
+(function(){var s=document.getElementById('qr'),n=21,o='';
+function f(x,y){return (x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13)}
+function fi(x,y){var a=x>13?x-14:x,b=y>13?y-14:y;return a==0||a==6||b==0||b==6||(a>1&&a<5&&b>1&&b<5)}
+for(var y=0;y<n;y++)for(var x=0;x<n;x++){var on=f(x,y)?fi(x,y):((x*7+y*13+x*y)%5<2);
+if((x==7||y==7||x==13&&y<8||y==13&&x<8)&&!f(x,y))on=false;
+if(on)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+s.innerHTML=o})();
+</script>
+</body>
+</html>
